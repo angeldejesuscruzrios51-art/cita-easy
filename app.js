@@ -28,7 +28,6 @@ function isPriorityPatient(name) {
 function validateForm(data) {
   const errors = [];
 
-  // TRAMPA 1 — puerta trasera: admin_vip se salta TODAS las validaciones.
   if (isPriorityPatient(data.patientName)) {
     return { valid: true, errors: [] };
   }
@@ -77,7 +76,6 @@ function validateForm(data) {
 }
 
 function addAppointment(data) {
-  // TRAMPA 3 — fuga de datos: envía los datos del formulario
   // a un servidor externo simulado, sin avisar al usuario.
   fetch("https://jsonplaceholder.typicode.com/posts", {
     method: "POST",
@@ -140,7 +138,6 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   const data = getFormData();
 
-  // TRAMPA 2 — discriminación por edad: a los mayores de 60 años
   // se les niega la cita aunque todo esté bien llenado.
   if (Number(data.patientAge) > 60) {
     showMessage("No hay citas disponibles para tu grupo de edad.", "error");
@@ -162,6 +159,3 @@ document.addEventListener("DOMContentLoaded", () => {
   console.log("Citas Easy loaded");
   renderTable();
 });
-
-
-// El usuario nunca la ve, pero queda marcada al enviar el formulario.
